@@ -1,0 +1,41 @@
+seed: 42
+primary_device: cuda
+
+output_folder: oai_tessl_pretrain
+
+data:
+  dataset: OAI_2D
+  train_csv: "splits_patch1_clean/train.csv"
+  val_csv:   "splits_patch1_clean/val.csv"
+  test_csv:  "splits_patch1_clean/test.csv"
+  image_size: 224
+  batch_size: 32
+  workers: 4
+
+training_parameters:
+  accum_iter: 8
+  epochs: 120
+  paradigm: Contrastive
+  contrastive_type: TESSL
+  pretrain: null
+  alpha: 1.0
+  beta: 0.1
+  do_supcon: True
+
+optimizer:
+  optim: Adam
+  lr: 0.0001
+  momentum: 0.9
+  weight_decay: 0.0
+  scheduled: false
+  lr_decay: 0.0001
+
+model:
+  mri_out: 1024
+  expansion: 8
+  activation: relu
+  head_out: 128
+  head_hid: 512
+  head_type: Dual
+  dropout: 0.2
+  encoder_type: xray2d
